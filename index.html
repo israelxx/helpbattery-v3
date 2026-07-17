@@ -1,0 +1,720 @@
+<title>Help Battery — Baterias para Automóveis e Motociclos | Braga</title>
+<meta name="description" content="Venda, teste e instalação de baterias para automóveis e motociclos em Braga. Assistência ao domicílio, 24 horas por dia, 7 dias por semana. Ligue agora." />
+<link rel="icon" href="brand_assets/Ativo 1@2x.png" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          navy: {
+            950: '#040910',
+            900: '#071120',
+            850: '#0a182c',
+            800: '#0d2038',
+            700: '#123055',
+            brand: '#014182',
+          },
+          volt: {
+            DEFAULT: '#FCEB01',
+            dim: '#d9cb00',
+          },
+          arc: '#2E7BFF',
+        },
+        fontFamily: {
+          display: ['Rajdhani', 'sans-serif'],
+          body: ['Manrope', 'sans-serif'],
+        },
+      },
+    },
+  };
+</script>
+<style>
+  :root {
+    --navy-950: #040910;
+    --navy-900: #071120;
+    --navy-850: #0a182c;
+    --navy-800: #0d2038;
+    --brand-navy: #014182;
+    --volt: #FCEB01;
+    --arc: #2E7BFF;
+  }
+
+  * { -webkit-tap-highlight-color: transparent; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--navy-950);
+    font-family: 'Manrope', sans-serif;
+    color: #EDF2F9;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Rajdhani', sans-serif;
+  }
+
+  p, li { line-height: 1.7; }
+
+  ::selection { background: var(--volt); color: var(--navy-950); }
+
+  /* noise grain overlay */
+  .grain::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.05;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .radial-glow {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(90px);
+    pointer-events: none;
+  }
+
+  /* circuit pattern */
+  .circuit-bg {
+    background-image:
+      linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
+  .glass {
+    background: linear-gradient(160deg, rgba(255,255,255,0.055), rgba(255,255,255,0.015));
+    border: 1px solid rgba(255,255,255,0.09);
+    backdrop-filter: blur(14px);
+  }
+
+  .card-elevated {
+    box-shadow: 0 1px 0 rgba(255,255,255,0.06) inset, 0 20px 40px -24px rgba(0,0,0,0.6);
+  }
+
+  /* buttons */
+  .btn-volt {
+    background: var(--volt);
+    color: var(--navy-950);
+    box-shadow: 0 12px 30px -10px rgba(252,235,1,0.45), 0 2px 0 rgba(0,0,0,0.15) inset;
+    transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.35s cubic-bezier(0.34,1.56,0.64,1), background-color 0.2s ease;
+  }
+  .btn-volt:hover { transform: translateY(-2px) scale(1.015); box-shadow: 0 18px 38px -10px rgba(252,235,1,0.6), 0 2px 0 rgba(0,0,0,0.15) inset; background: #fff34d; }
+  .btn-volt:active { transform: translateY(0) scale(0.985); }
+  .btn-volt:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+  .btn-ghost {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.16);
+    transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1), background-color 0.25s ease, border-color 0.25s ease;
+  }
+  .btn-ghost:hover { transform: translateY(-2px); background: rgba(255,255,255,0.09); border-color: rgba(255,255,255,0.3); }
+  .btn-ghost:active { transform: translateY(0); }
+  .btn-ghost:focus-visible { outline: 2px solid var(--volt); outline-offset: 3px; }
+
+  .nav-link { position: relative; transition: color 0.2s ease; }
+  .nav-link::after {
+    content: '';
+    position: absolute; left: 0; bottom: -4px;
+    width: 0%; height: 2px; background: var(--volt);
+    transition: width 0.3s cubic-bezier(0.34,1.56,0.64,1);
+  }
+  .nav-link:hover::after { width: 100%; }
+  .nav-link:hover { color: #fff; }
+  .nav-link:focus-visible { outline: 2px solid var(--volt); outline-offset: 4px; border-radius: 2px; }
+
+  .brand-card { transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.4s ease, border-color 0.4s ease; }
+  .brand-card:hover { transform: translateY(-6px); border-color: rgba(252,235,1,0.45); box-shadow: 0 20px 40px -20px rgba(252,235,1,0.25); }
+
+  .feature-card { transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1), border-color 0.4s ease, box-shadow 0.4s ease; }
+  .feature-card:hover { transform: translateY(-5px); border-color: rgba(255,255,255,0.22); box-shadow: 0 24px 48px -28px rgba(46,123,255,0.35); }
+
+  .icon-wrap { transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1), background-color 0.3s ease; }
+  .feature-card:hover .icon-wrap { transform: scale(1.08) rotate(-4deg); }
+
+  @keyframes float-battery {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-18px) rotate(1deg); }
+  }
+  .float-battery { animation: float-battery 6s ease-in-out infinite; }
+
+  @keyframes pulse-glow {
+    0%, 100% { opacity: 0.55; transform: scale(1); }
+    50% { opacity: 0.85; transform: scale(1.08); }
+  }
+  .pulse-glow { animation: pulse-glow 4.5s ease-in-out infinite; }
+
+  @keyframes spark {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+  }
+  .spark { animation: spark 2.2s ease-in-out infinite; }
+
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1); }
+  .reveal.in-view { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.08s; }
+  .reveal-delay-2 { transition-delay: 0.16s; }
+  .reveal-delay-3 { transition-delay: 0.24s; }
+  .reveal-delay-4 { transition-delay: 0.32s; }
+
+  header.solid { background: rgba(4,9,16,0.82); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(255,255,255,0.08); }
+
+  .star { color: var(--volt); }
+
+  .img-treat { position: relative; overflow: hidden; }
+  .img-treat img { transition: transform 0.6s cubic-bezier(0.16,1,0.3,1); }
+  .img-treat:hover img { transform: scale(1.05); }
+  .img-treat::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(4,9,16,0.85), rgba(4,9,16,0.1) 55%, rgba(1,65,130,0.25));
+    mix-blend-mode: multiply;
+    pointer-events: none;
+  }
+  .img-treat.no-blend::after { mix-blend-mode: normal; }
+
+  .divider-glow {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(252,235,1,0.5), transparent);
+  }
+
+  details > summary { list-style: none; cursor: pointer; }
+  details > summary::-webkit-details-marker { display: none; }
+  details[open] .chev { transform: rotate(180deg); }
+  .chev { transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1); }
+
+  .mobile-menu { transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.34,1.56,0.64,1); }
+
+  ::-webkit-scrollbar { width: 10px; }
+  ::-webkit-scrollbar-track { background: var(--navy-950); }
+  ::-webkit-scrollbar-thumb { background: var(--brand-navy); border-radius: 999px; }
+</style>
+
+<body class="bg-navy-950 text-[#EDF2F9] font-body antialiased">
+
+  <!-- ============ HEADER ============ -->
+  <header id="site-header" class="fixed top-0 inset-x-0 z-50 transition-[background-color] duration-300">
+    <div class="max-w-7xl mx-auto px-5 md:px-8">
+      <div class="flex items-center justify-between h-20">
+        <a href="#inicio" class="flex items-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-volt rounded-sm">
+          <img src="brand_assets/Ativo 2@2x.png" alt="Help Battery" class="h-9 md:h-10 w-auto" />
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-9 font-display text-[15px] tracking-wide font-600 text-[#C6D3E3] uppercase">
+          <a href="#servicos" class="nav-link">Serviços</a>
+          <a href="#marcas" class="nav-link">Marcas</a>
+          <a href="#porque-nos" class="nav-link">Porquê Nós</a>
+          <a href="#testemunhos" class="nav-link">Testemunhos</a>
+          <a href="#faq" class="nav-link">FAQ</a>
+          <a href="#contacto" class="nav-link">Contactos</a>
+        </nav>
+
+        <div class="hidden md:flex items-center gap-3">
+          <a href="https://api.whatsapp.com/send/?phone=%2B351913212544&text&type=phone_number&app_absent=0" target="_blank" rel="noopener" aria-label="Falar por WhatsApp" class="btn-ghost h-11 w-11 rounded-full flex items-center justify-center focus-visible:outline-none">
+            <svg viewBox="0 0 32 32" class="w-5 h-5 fill-[#25D366]"><path d="M16.001 3C9.373 3 4 8.373 4 15c0 2.362.686 4.566 1.872 6.42L4 29l7.77-1.833A11.94 11.94 0 0 0 16.001 27C22.628 27 28 21.627 28 15S22.628 3 16.001 3zm6.99 17.14c-.298.838-1.478 1.535-2.42 1.735-.643.135-1.482.243-4.31-.926-3.617-1.498-5.944-5.166-6.126-5.406-.18-.24-1.469-1.954-1.469-3.726 0-1.772.93-2.643 1.259-3.005.328-.362.716-.452.955-.452.24 0 .478.003.687.014.22.011.516-.083.807.615.298.716 1.014 2.472 1.103 2.652.09.18.15.39.03.63-.12.24-.18.39-.359.6-.18.21-.377.469-.539.63-.18.18-.367.375-.158.735.21.36.933 1.539 2.003 2.492 1.376 1.228 2.536 1.608 2.896 1.788.36.18.57.15.78-.09.21-.24.9-1.05 1.14-1.41.24-.36.479-.3.809-.18.328.12 2.084.983 2.442 1.163.359.18.598.27.687.42.09.15.09.87-.208 1.708z"/></svg>
+          </a>
+          <a href="tel:+351913212544" class="btn-volt h-11 px-5 rounded-full flex items-center gap-2 font-display font-700 tracking-wide text-[15px]">
+            <svg viewBox="0 0 24 24" class="w-4 h-4 fill-current"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.24.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg>
+            913 212 544
+          </a>
+        </div>
+
+        <button id="menu-btn" aria-label="Abrir menu" class="lg:hidden w-11 h-11 rounded-full btn-ghost flex items-center justify-center focus-visible:outline-none">
+          <svg id="menu-icon" viewBox="0 0 24 24" class="w-5 h-5 fill-none stroke-white stroke-2"><path d="M3 6h18M3 12h18M3 18h18" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- mobile menu (kept outside <header> on purpose: header gets backdrop-filter when
+       scrolled, and filter/backdrop-filter turns an element into the containing block
+       for fixed-position descendants, which broke this panel's full-viewport coverage) -->
+  <div id="mobile-menu" class="mobile-menu lg:hidden fixed inset-0 top-20 z-50 opacity-0 pointer-events-none -translate-y-3 px-6 py-8" style="background:#040910;">
+    <nav class="flex flex-col gap-6 font-display text-2xl font-600 uppercase tracking-wide">
+      <a href="#servicos" class="mobile-link">Serviços</a>
+      <a href="#marcas" class="mobile-link">Marcas</a>
+      <a href="#porque-nos" class="mobile-link">Porquê Nós</a>
+      <a href="#testemunhos" class="mobile-link">Testemunhos</a>
+      <a href="#faq" class="mobile-link">FAQ</a>
+      <a href="#contacto" class="mobile-link">Contactos</a>
+    </nav>
+    <div class="flex flex-col gap-3 mt-10">
+      <a href="tel:+351913212544" class="btn-volt h-14 rounded-full flex items-center justify-center gap-2 font-display font-700 text-lg">Ligar · 913 212 544</a>
+      <a href="https://api.whatsapp.com/send/?phone=%2B351913212544&text&type=phone_number&app_absent=0" class="btn-ghost h-14 rounded-full flex items-center justify-center gap-2 font-display font-700 text-lg">WhatsApp</a>
+    </div>
+  </div>
+
+  <!-- ============ HERO ============ -->
+  <section id="inicio" class="relative overflow-hidden pt-40 pb-24 md:pt-48 md:pb-32 grain">
+    <div class="absolute inset-0 circuit-bg [mask-image:radial-gradient(ellipse_70%_60%_at_50%_0%,black,transparent)]"></div>
+    <div class="radial-glow w-[560px] h-[560px] bg-volt/25 -top-40 -right-40"></div>
+    <div class="radial-glow w-[500px] h-[500px] bg-arc/25 top-1/3 -left-56"></div>
+    <div class="radial-glow w-[380px] h-[380px] bg-brand-navy/50 bottom-0 right-1/4"></div>
+
+    <div class="relative max-w-7xl mx-auto px-5 md:px-8 grid lg:grid-cols-[1.05fr_0.95fr] gap-16 items-center">
+      <div>
+        <span class="reveal in-view inline-flex items-center gap-2 rounded-full glass px-4 py-1.5 text-xs md:text-sm font-display font-600 tracking-widest uppercase text-volt">
+          <span class="w-1.5 h-1.5 rounded-full bg-volt spark"></span>
+          SOS Baterias · Braga e arredores · 24h
+        </span>
+
+        <h1 class="reveal in-view reveal-delay-1 font-display font-700 text-[2.75rem] leading-[1.03] md:text-6xl lg:text-[4.2rem] tracking-[-0.03em] mt-6">
+          A bateria falhou.<br />
+          <span class="text-volt">Nós não falhamos.</span>
+        </h1>
+
+        <p class="reveal in-view reveal-delay-2 text-[#B9C7DA] text-lg md:text-xl mt-6 max-w-xl">
+          Venda, teste e instalação de baterias para automóveis e motociclos, com assistência ao domicílio em toda a região de Braga — 24 horas por dia, 7 dias por semana.
+        </p>
+
+        <div class="reveal in-view reveal-delay-3 flex flex-col sm:flex-row gap-4 mt-9">
+          <a href="tel:+351913212544" class="btn-volt h-16 px-8 rounded-full inline-flex items-center justify-center gap-3 font-display font-700 text-xl tracking-wide">
+            <svg viewBox="0 0 24 24" class="w-5 h-5 fill-current"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.24.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg>
+            Ligar agora · 913 212 544
+          </a>
+          <a href="https://api.whatsapp.com/send/?phone=%2B351913212544&text&type=phone_number&app_absent=0" target="_blank" rel="noopener" class="btn-ghost h-16 px-8 rounded-full inline-flex items-center justify-center gap-3 font-display font-700 text-xl tracking-wide">
+            <svg viewBox="0 0 32 32" class="w-5 h-5 fill-[#25D366]"><path d="M16.001 3C9.373 3 4 8.373 4 15c0 2.362.686 4.566 1.872 6.42L4 29l7.77-1.833A11.94 11.94 0 0 0 16.001 27C22.628 27 28 21.627 28 15S22.628 3 16.001 3zm6.99 17.14c-.298.838-1.478 1.535-2.42 1.735-.643.135-1.482.243-4.31-.926-3.617-1.498-5.944-5.166-6.126-5.406-.18-.24-1.469-1.954-1.469-3.726 0-1.772.93-2.643 1.259-3.005.328-.362.716-.452.955-.452.24 0 .478.003.687.014.22.011.516-.083.807.615.298.716 1.014 2.472 1.103 2.652.09.18.15.39.03.63-.12.24-.18.39-.359.6-.18.21-.377.469-.539.63-.18.18-.367.375-.158.735.21.36.933 1.539 2.003 2.492 1.376 1.228 2.536 1.608 2.896 1.788.36.18.57.15.78-.09.21-.24.9-1.05 1.14-1.41.24-.36.479-.3.809-.18.328.12 2.084.983 2.442 1.163.359.18.598.27.687.42.09.15.09.87-.208 1.708z"/></svg>
+            WhatsApp
+          </a>
+        </div>
+
+        <p class="reveal in-view reveal-delay-4 text-sm text-[#8CA0BA] mt-6 font-display tracking-wide uppercase">
+          Resposta imediata &nbsp;·&nbsp; Técnicos certificados &nbsp;·&nbsp; Garantia incluída
+        </p>
+      </div>
+
+      <div class="relative reveal in-view reveal-delay-2 flex justify-center lg:justify-end">
+        <div class="absolute w-80 h-80 md:w-96 md:h-96 bg-volt/30 rounded-full blur-[100px] pulse-glow"></div>
+        <img src="elements/BATERIA.png" alt="Bateria automóvel Help Battery" class="relative w-64 md:w-[26rem] float-battery drop-shadow-[0_30px_60px_rgba(0,0,0,0.55)]" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STATS / SOCIAL PROOF ============ -->
+  <section class="relative border-y border-white/8 bg-navy-900/70">
+    <div class="max-w-7xl mx-auto px-5 md:px-8 py-10 grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-6 text-center">
+      <div class="reveal">
+        <p class="font-display font-700 text-4xl md:text-5xl text-volt tracking-tight">10+</p>
+        <p class="text-xs md:text-sm text-[#9FB0C3] mt-1 uppercase tracking-widest font-display">Anos de experiência</p>
+      </div>
+      <div class="reveal reveal-delay-1">
+        <p class="font-display font-700 text-4xl md:text-5xl text-volt tracking-tight">24/7</p>
+        <p class="text-xs md:text-sm text-[#9FB0C3] mt-1 uppercase tracking-widest font-display">Assistência disponível</p>
+      </div>
+      <div class="reveal reveal-delay-2">
+        <p class="font-display font-700 text-4xl md:text-5xl text-volt tracking-tight">9</p>
+        <p class="text-xs md:text-sm text-[#9FB0C3] mt-1 uppercase tracking-widest font-display">Marcas de baterias líderes</p>
+      </div>
+      <div class="reveal reveal-delay-3">
+        <p class="font-display font-700 text-4xl md:text-5xl text-volt tracking-tight">100%</p>
+        <p class="text-xs md:text-sm text-[#9FB0C3] mt-1 uppercase tracking-widest font-display">Ao domicílio, em Braga</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROBLEMA / PROMESSA ============ -->
+  <section class="relative py-24 md:py-32 overflow-hidden">
+    <div class="radial-glow w-[420px] h-[420px] bg-brand-navy/40 top-10 -left-40"></div>
+    <div class="max-w-7xl mx-auto px-5 md:px-8 grid lg:grid-cols-2 gap-14 items-center">
+      <div class="reveal img-treat rounded-3xl overflow-hidden card-elevated order-2 lg:order-1">
+        <img src="elements/technician-is-pulling-up-car-old-battery-replacement.jpg" alt="Técnico a substituir bateria de automóvel" class="w-full h-[420px] object-cover" />
+      </div>
+      <div class="order-1 lg:order-2 reveal">
+        <span class="text-volt font-display uppercase tracking-widest text-sm font-600">O problema</span>
+        <h2 class="font-display font-700 text-3xl md:text-[2.75rem] leading-[1.08] tracking-[-0.02em] mt-3">
+          Sabe aquele momento em que vira a chave e não acontece nada?
+        </h2>
+        <p class="text-[#B9C7DA] text-lg mt-6">
+          Reunião marcada, filhos à espera, uma viagem que não pode adiar — e o motor não pega. Uma bateria em fim de vida escolhe sempre a pior altura para falhar.
+        </p>
+        <p class="text-[#B9C7DA] text-lg mt-4">
+          É por isso que a Help Battery existe: técnicos prontos a deslocar-se até si, testar a bateria no local e resolver o problema em minutos — sem ter de reboque, sem ter de esperar dias por uma oficina.
+        </p>
+        <div class="mt-8 flex items-center gap-4">
+          <div class="w-12 h-12 rounded-full bg-brand-navy/60 border border-white/10 flex items-center justify-center shrink-0">
+            <svg viewBox="0 0 24 24" class="w-5 h-5 fill-volt"><path d="M13 2 3 14h7l-1 8 11-14h-7z"/></svg>
+          </div>
+          <p class="font-display font-600 text-lg tracking-wide">Diagnóstico, substituição e ativação — tudo numa só visita.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SERVIÇOS ============ -->
+  <section id="servicos" class="relative py-24 md:py-32 bg-navy-900/60 border-y border-white/8">
+    <div class="grain absolute inset-0"></div>
+    <div class="relative max-w-7xl mx-auto px-5 md:px-8">
+      <div class="max-w-2xl reveal">
+        <span class="text-volt font-display uppercase tracking-widest text-sm font-600">O que fazemos</span>
+        <h2 class="font-display font-700 text-3xl md:text-[2.75rem] leading-[1.08] tracking-[-0.02em] mt-3">
+          Serviços pensados para o tirar do aperto — depressa.
+        </h2>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-14">
+        <div class="feature-card reveal glass rounded-2xl p-7 card-elevated">
+          <div class="icon-wrap w-14 h-14 rounded-xl bg-brand-navy/70 border border-white/10 flex items-center justify-center mb-6">
+            <svg viewBox="0 0 24 24" class="w-6 h-6 fill-none stroke-volt stroke-[1.6]"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></svg>
+          </div>
+          <h3 class="font-display font-700 text-xl tracking-wide">Diagnóstico &amp; Teste</h3>
+          <p class="text-[#AFC0D5] mt-3 text-[15px]">Testamos a sua bateria com equipamento de última geração e entregamos um relatório técnico claro, sem compromisso.</p>
+        </div>
+
+        <div class="feature-card reveal reveal-delay-1 glass rounded-2xl p-7 card-elevated">
+          <div class="icon-wrap w-14 h-14 rounded-xl bg-brand-navy/70 border border-white/10 flex items-center justify-center mb-6">
+            <svg viewBox="0 0 24 24" class="w-6 h-6 fill-none stroke-volt stroke-[1.6]"><rect x="3" y="7" width="15" height="11" rx="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 10h2a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-2M6 10v5M9 10v5" stroke-linecap="round"/></svg>
+          </div>
+          <h3 class="font-display font-700 text-xl tracking-wide">Venda &amp; Instalação</h3>
+          <p class="text-[#AFC0D5] mt-3 text-[15px]">Substituímos a sua bateria no local, com proteção de memória para não perder as configurações do veículo.</p>
+        </div>
+
+        <div class="feature-card reveal reveal-delay-2 glass rounded-2xl p-7 card-elevated">
+          <div class="icon-wrap w-14 h-14 rounded-xl bg-brand-navy/70 border border-white/10 flex items-center justify-center mb-6">
+            <svg viewBox="0 0 24 24" class="w-6 h-6 fill-none stroke-volt stroke-[1.6]"><path stroke-linecap="round" stroke-linejoin="round" d="M4 12a8 8 0 0 1 14.5-4.5M20 12a8 8 0 0 1-14.5 4.5"/><path stroke-linecap="round" stroke-linejoin="round" d="M18.5 3v4.5H14M5.5 21v-4.5H10"/></svg>
+          </div>
+          <h3 class="font-display font-700 text-xl tracking-wide">Baterias Start &amp; Stop</h3>
+          <p class="text-[#AFC0D5] mt-3 text-[15px]">Instalação completa com ativação do sistema, para máxima eficiência energética e maior duração.</p>
+        </div>
+
+        <div class="feature-card reveal reveal-delay-3 glass rounded-2xl p-7 card-elevated">
+          <div class="icon-wrap w-14 h-14 rounded-xl bg-brand-navy/70 border border-white/10 flex items-center justify-center mb-6">
+            <svg viewBox="0 0 24 24" class="w-6 h-6 fill-none stroke-volt stroke-[1.6]"><path stroke-linecap="round" stroke-linejoin="round" d="M13 3 4 14h7l-1 7 9-11h-7z"/></svg>
+          </div>
+          <h3 class="font-display font-700 text-xl tracking-wide">Emergência 24h</h3>
+          <p class="text-[#AFC0D5] mt-3 text-[15px]">Bateria descarregada? Fazemos o arranque no local, a qualquer hora do dia ou da noite, todos os dias.</p>
+        </div>
+      </div>
+
+      <p class="reveal text-center text-[#8CA0BA] text-sm mt-12 font-display tracking-wide uppercase">
+        Trabalhamos com marcas líderes — Bosch · Varta · Exide · Tudor · Yuasa · Banner · Mutlu · Fulmen · Volta
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ MARCAS (CATÁLOGO MONTADORAS) ============ -->
+  <section id="marcas" class="relative py-24 md:py-32">
+    <div class="radial-glow w-[460px] h-[460px] bg-arc/20 bottom-0 -right-40"></div>
+    <div class="relative max-w-7xl mx-auto px-5 md:px-8">
+      <div class="max-w-2xl reveal">
+        <span class="text-volt font-display uppercase tracking-widest text-sm font-600">Catálogo de compatibilidade</span>
+        <h2 class="font-display font-700 text-3xl md:text-[2.75rem] leading-[1.08] tracking-[-0.02em] mt-3">
+          Instalamos baterias para as principais marcas do mercado.
+        </h2>
+        <p class="text-[#B9C7DA] text-lg mt-5">
+          Automóveis e motociclos, de origem ou de substituição — a nossa equipa conhece as especificações de cada marca.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-5 mt-14">
+        <div class="brand-card reveal bg-white rounded-2xl border border-white/10 h-28 flex items-center justify-center p-6"><img src="logos-mont/logo-toyota-transparent-19.png" alt="Toyota" class="max-h-12 max-w-full object-contain" /></div>
+        <div class="brand-card reveal bg-white rounded-2xl border border-white/10 h-28 flex items-center justify-center p-6"><img src="logos-mont/fiat-logo-2.png" alt="Fiat" class="max-h-14 max-w-full object-contain" /></div>
+        <div class="brand-card reveal bg-white rounded-2xl border border-white/10 h-28 flex items-center justify-center p-6"><img src="logos-mont/Audi-Logo-Free-PNG-Image.png" alt="Audi" class="max-h-10 max-w-full object-contain" /></div>
+        <div class="brand-card reveal bg-white rounded-2xl border border-white/10 h-28 flex items-center justify-center p-6"><img src="logos-mont/Chevrolet-Logo.png" alt="Chevrolet" class="max-h-14 max-w-full object-contain" /></div>
+        <div class="brand-card reveal bg-white rounded-2xl border border-white/10 h-28 flex items-center justify-center p-6"><img src="logos-mont/hyundai-logo-0.png" alt="Hyundai" class="max-h-12 max-w-full object-contain" /></div>
+        <div class="brand-card reveal bg-white rounded-2xl border border-white/10 h-28 flex items-center justify-center p-6"><img src="logos-mont/Volkswagen_-_Logo.svg.webp" alt="Volkswagen" class="max-h-16 max-w-full object-contain" /></div>
+        <div class="brand-card reveal bg-white rounded-2xl border border-white/10 h-28 flex items-center justify-center p-6"><img src="logos-mont/Mercedes-Logo.svg.webp" alt="Mercedes-Benz" class="max-h-16 max-w-full object-contain" /></div>
+        <div class="brand-card reveal bg-white rounded-2xl border border-white/10 h-28 flex items-center justify-center p-6"><img src="logos-mont/Ford-Motor-Company-Logo.png" alt="Ford" class="max-h-12 max-w-full object-contain" /></div>
+        <div class="brand-card reveal bg-white rounded-2xl border border-white/10 h-28 flex items-center justify-center p-6"><img src="logos-mont/nissan-6-logo-png-transparent.png" alt="Nissan" class="max-h-12 max-w-full object-contain" /></div>
+        <div class="brand-card reveal bg-white rounded-2xl border border-white/10 h-28 flex items-center justify-center p-6"><img src="logos-mont/logo-peugeot-1024.png" alt="Peugeot" class="max-h-14 max-w-full object-contain" /></div>
+        <div class="brand-card reveal bg-white rounded-2xl border border-white/10 h-28 flex items-center justify-center p-6"><img src="logos-mont/logo-renault-2048.png" alt="Renault" class="max-h-12 max-w-full object-contain" /></div>
+        <div class="brand-card reveal bg-white rounded-2xl border border-white/10 h-28 flex items-center justify-center p-6"><img src="logos-mont/opel_PNG50.png" alt="Opel" class="max-h-14 max-w-full object-contain" /></div>
+        <div class="brand-card reveal bg-white rounded-2xl border border-white/10 h-28 flex items-center justify-center p-6"><img src="logos-mont/60127-mini-car-bmw-vehicle-logo-luxury.png" alt="BMW" class="max-h-14 max-w-full object-contain" /></div>
+        <div class="brand-card reveal bg-white rounded-2xl border border-white/10 h-28 flex items-center justify-center p-6"><img src="logos-mont/honda-1596081_1280.webp" alt="Honda" class="max-h-12 max-w-full object-contain" /></div>
+        <div class="brand-card reveal bg-white rounded-2xl border border-white/10 h-28 flex items-center justify-center p-6"><img src="logos-mont/Yamaha_Motor_Company-Logo.wine.png" alt="Yamaha" class="max-h-12 max-w-full object-contain" /></div>
+        <div class="brand-card reveal bg-white rounded-2xl border border-white/10 h-28 flex items-center justify-center p-6"><img src="logos-mont/Kawasaki-Logo.png" alt="Kawasaki" class="max-h-12 max-w-full object-contain" /></div>
+      </div>
+
+      <p class="reveal text-center text-[#8CA0BA] mt-10 text-sm">Não encontra a sua marca? <a href="tel:+351913212544" class="text-volt underline underline-offset-4 hover:text-white transition-colors">Ligue-nos</a> — é provável que também trabalhemos com ela.</p>
+    </div>
+  </section>
+
+  <!-- ============ PORQUE ESCOLHER-NOS ============ -->
+  <section id="porque-nos" class="relative py-24 md:py-32 bg-navy-900/60 border-y border-white/8 overflow-hidden">
+    <div class="radial-glow w-[500px] h-[500px] bg-brand-navy/50 top-0 left-1/3"></div>
+    <div class="relative max-w-7xl mx-auto px-5 md:px-8 grid lg:grid-cols-2 gap-14 items-center">
+      <div class="reveal img-treat rounded-3xl overflow-hidden card-elevated">
+        <img src="elements/mechanic-man-with-lamp-repairing-car-workshop.jpg" alt="Técnico Help Battery a trabalhar num motor" class="w-full h-[480px] object-cover" />
+      </div>
+      <div>
+        <span class="text-volt font-display uppercase tracking-widest text-sm font-600 reveal">Porquê a Help Battery</span>
+        <h2 class="reveal font-display font-700 text-3xl md:text-[2.75rem] leading-[1.08] tracking-[-0.02em] mt-3">
+          Mais de 10 anos a manter Braga em movimento.
+        </h2>
+
+        <div class="grid sm:grid-cols-2 gap-5 mt-10">
+          <div class="reveal flex items-start gap-3">
+            <svg viewBox="0 0 24 24" class="w-5 h-5 fill-volt shrink-0 mt-1"><path d="M13 2 3 14h7l-1 8 11-14h-7z"/></svg>
+            <div>
+              <p class="font-display font-700 tracking-wide">Resposta rápida</p>
+              <p class="text-[#AFC0D5] text-[15px] mt-1">Deslocamo-nos até si em toda a região de Braga.</p>
+            </div>
+          </div>
+          <div class="reveal reveal-delay-1 flex items-start gap-3">
+            <svg viewBox="0 0 24 24" class="w-5 h-5 fill-volt shrink-0 mt-1"><path d="M12 2 3 6v6c0 5.25 3.75 9.75 9 11 5.25-1.25 9-5.75 9-11V6z"/></svg>
+            <div>
+              <p class="font-display font-700 tracking-wide">Garantia real</p>
+              <p class="text-[#AFC0D5] text-[15px] mt-1">Todas as baterias vendidas têm garantia.</p>
+            </div>
+          </div>
+          <div class="reveal reveal-delay-2 flex items-start gap-3">
+            <svg viewBox="0 0 24 24" class="w-5 h-5 fill-none stroke-volt stroke-[1.6] shrink-0 mt-1"><path stroke-linecap="round" stroke-linejoin="round" d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2-2z"/></svg>
+            <div>
+              <p class="font-display font-700 tracking-wide">Técnicos certificados</p>
+              <p class="text-[#AFC0D5] text-[15px] mt-1">Equipa experiente, equipamento profissional.</p>
+            </div>
+          </div>
+          <div class="reveal reveal-delay-3 flex items-start gap-3">
+            <svg viewBox="0 0 24 24" class="w-5 h-5 fill-none stroke-volt stroke-[1.6] shrink-0 mt-1"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3.5 2"/></svg>
+            <div>
+              <p class="font-display font-700 tracking-wide">Disponível 24/7</p>
+              <p class="text-[#AFC0D5] text-[15px] mt-1">Todos os dias, a qualquer hora, sem exceção.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TESTEMUNHOS ============ -->
+  <section id="testemunhos" class="relative py-24 md:py-32">
+    <div class="max-w-7xl mx-auto px-5 md:px-8">
+      <div class="max-w-2xl mx-auto text-center reveal">
+        <span class="text-volt font-display uppercase tracking-widest text-sm font-600">Testemunhos</span>
+        <h2 class="font-display font-700 text-3xl md:text-[2.75rem] leading-[1.08] tracking-[-0.02em] mt-3">
+          O que dizem os nossos clientes
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6 mt-14">
+        <div class="reveal glass rounded-2xl p-8 card-elevated flex flex-col">
+          <div class="flex gap-1 mb-5">
+            <svg viewBox="0 0 20 20" class="w-4 h-4 fill-volt"><path d="M10 1l2.6 5.9L19 8l-4.7 4.1L15.5 19 10 15.6 4.5 19l1.2-6.9L1 8l6.4-1.1z"/></svg>
+            <svg viewBox="0 0 20 20" class="w-4 h-4 fill-volt"><path d="M10 1l2.6 5.9L19 8l-4.7 4.1L15.5 19 10 15.6 4.5 19l1.2-6.9L1 8l6.4-1.1z"/></svg>
+            <svg viewBox="0 0 20 20" class="w-4 h-4 fill-volt"><path d="M10 1l2.6 5.9L19 8l-4.7 4.1L15.5 19 10 15.6 4.5 19l1.2-6.9L1 8l6.4-1.1z"/></svg>
+            <svg viewBox="0 0 20 20" class="w-4 h-4 fill-volt"><path d="M10 1l2.6 5.9L19 8l-4.7 4.1L15.5 19 10 15.6 4.5 19l1.2-6.9L1 8l6.4-1.1z"/></svg>
+            <svg viewBox="0 0 20 20" class="w-4 h-4 fill-volt"><path d="M10 1l2.6 5.9L19 8l-4.7 4.1L15.5 19 10 15.6 4.5 19l1.2-6.9L1 8l6.4-1.1z"/></svg>
+          </div>
+          <p class="text-[#D6E0EC] text-[15px] flex-1">&ldquo;A Help Battery salvou-me num momento crítico! Atendimento rápido e técnico muito profissional.&rdquo;</p>
+          <p class="font-display font-600 tracking-wide text-sm text-[#8CA0BA] mt-6">Cliente Help Battery · Braga</p>
+        </div>
+
+        <div class="reveal reveal-delay-1 glass rounded-2xl p-8 card-elevated flex flex-col">
+          <div class="flex gap-1 mb-5">
+            <svg viewBox="0 0 20 20" class="w-4 h-4 fill-volt"><path d="M10 1l2.6 5.9L19 8l-4.7 4.1L15.5 19 10 15.6 4.5 19l1.2-6.9L1 8l6.4-1.1z"/></svg>
+            <svg viewBox="0 0 20 20" class="w-4 h-4 fill-volt"><path d="M10 1l2.6 5.9L19 8l-4.7 4.1L15.5 19 10 15.6 4.5 19l1.2-6.9L1 8l6.4-1.1z"/></svg>
+            <svg viewBox="0 0 20 20" class="w-4 h-4 fill-volt"><path d="M10 1l2.6 5.9L19 8l-4.7 4.1L15.5 19 10 15.6 4.5 19l1.2-6.9L1 8l6.4-1.1z"/></svg>
+            <svg viewBox="0 0 20 20" class="w-4 h-4 fill-volt"><path d="M10 1l2.6 5.9L19 8l-4.7 4.1L15.5 19 10 15.6 4.5 19l1.2-6.9L1 8l6.4-1.1z"/></svg>
+            <svg viewBox="0 0 20 20" class="w-4 h-4 fill-volt"><path d="M10 1l2.6 5.9L19 8l-4.7 4.1L15.5 19 10 15.6 4.5 19l1.2-6.9L1 8l6.4-1.1z"/></svg>
+          </div>
+          <p class="text-[#D6E0EC] text-[15px] flex-1">&ldquo;A equipa da Help Battery é incrível. A bateria do meu carro foi trocada em poucos minutos.&rdquo;</p>
+          <p class="font-display font-600 tracking-wide text-sm text-[#8CA0BA] mt-6">Cliente Help Battery · Braga</p>
+        </div>
+
+        <div class="reveal reveal-delay-2 glass rounded-2xl p-8 card-elevated flex flex-col">
+          <div class="flex gap-1 mb-5">
+            <svg viewBox="0 0 20 20" class="w-4 h-4 fill-volt"><path d="M10 1l2.6 5.9L19 8l-4.7 4.1L15.5 19 10 15.6 4.5 19l1.2-6.9L1 8l6.4-1.1z"/></svg>
+            <svg viewBox="0 0 20 20" class="w-4 h-4 fill-volt"><path d="M10 1l2.6 5.9L19 8l-4.7 4.1L15.5 19 10 15.6 4.5 19l1.2-6.9L1 8l6.4-1.1z"/></svg>
+            <svg viewBox="0 0 20 20" class="w-4 h-4 fill-volt"><path d="M10 1l2.6 5.9L19 8l-4.7 4.1L15.5 19 10 15.6 4.5 19l1.2-6.9L1 8l6.4-1.1z"/></svg>
+            <svg viewBox="0 0 20 20" class="w-4 h-4 fill-volt"><path d="M10 1l2.6 5.9L19 8l-4.7 4.1L15.5 19 10 15.6 4.5 19l1.2-6.9L1 8l6.4-1.1z"/></svg>
+            <svg viewBox="0 0 20 20" class="w-4 h-4 fill-volt"><path d="M10 1l2.6 5.9L19 8l-4.7 4.1L15.5 19 10 15.6 4.5 19l1.2-6.9L1 8l6.4-1.1z"/></svg>
+          </div>
+          <p class="text-[#D6E0EC] text-[15px] flex-1">&ldquo;Serviço excelente e com preços justos. O técnico ainda me deu dicas de como cuidar melhor da bateria.&rdquo;</p>
+          <p class="font-display font-600 tracking-wide text-sm text-[#8CA0BA] mt-6">Cliente Help Battery · Braga</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section id="faq" class="relative py-24 md:py-32 bg-navy-900/60 border-y border-white/8">
+    <div class="max-w-3xl mx-auto px-5 md:px-8">
+      <div class="text-center reveal">
+        <span class="text-volt font-display uppercase tracking-widest text-sm font-600">Perguntas frequentes</span>
+        <h2 class="font-display font-700 text-3xl md:text-[2.75rem] leading-[1.08] tracking-[-0.02em] mt-3">Ainda com dúvidas?</h2>
+      </div>
+
+      <div class="mt-12 space-y-4">
+        <details class="reveal glass rounded-2xl p-6 group" open>
+          <summary class="flex items-center justify-between gap-4 font-display font-700 text-lg tracking-wide">
+            Quanto tempo demora a substituição da bateria?
+            <svg class="chev w-5 h-5 fill-none stroke-volt stroke-2 shrink-0" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <p class="text-[#AFC0D5] mt-4 text-[15px]">Na maioria dos casos, entre 15 a 30 minutos, feita no local onde o seu veículo estiver — casa, trabalho ou estrada.</p>
+        </details>
+
+        <details class="reveal reveal-delay-1 glass rounded-2xl p-6 group">
+          <summary class="flex items-center justify-between gap-4 font-display font-700 text-lg tracking-wide">
+            Perco as configurações do carro ao trocar a bateria?
+            <svg class="chev w-5 h-5 fill-none stroke-volt stroke-2 shrink-0" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <p class="text-[#AFC0D5] mt-4 text-[15px]">Não. Usamos proteção de memória em todas as instalações, preservando rádio, computador de bordo e restantes configurações.</p>
+        </details>
+
+        <details class="reveal reveal-delay-2 glass rounded-2xl p-6 group">
+          <summary class="flex items-center justify-between gap-4 font-display font-700 text-lg tracking-wide">
+            Trabalham também com motociclos?
+            <svg class="chev w-5 h-5 fill-none stroke-volt stroke-2 shrink-0" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <p class="text-[#AFC0D5] mt-4 text-[15px]">Sim. Vendemos e instalamos baterias para motociclos das principais marcas, com o mesmo nível de rapidez e cuidado.</p>
+        </details>
+
+        <details class="reveal reveal-delay-3 glass rounded-2xl p-6 group">
+          <summary class="flex items-center justify-between gap-4 font-display font-700 text-lg tracking-wide">
+            Atendem fora do horário comercial?
+            <svg class="chev w-5 h-5 fill-none stroke-volt stroke-2 shrink-0" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <p class="text-[#AFC0D5] mt-4 text-[15px]">Sim, estamos disponíveis 24 horas por dia, 7 dias por semana, incluindo feriados.</p>
+        </details>
+
+        <details class="reveal reveal-delay-4 glass rounded-2xl p-6 group">
+          <summary class="flex items-center justify-between gap-4 font-display font-700 text-lg tracking-wide">
+            As baterias têm garantia?
+            <svg class="chev w-5 h-5 fill-none stroke-volt stroke-2 shrink-0" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <p class="text-[#AFC0D5] mt-4 text-[15px]">Sim, todas as baterias vendidas pela Help Battery têm garantia de fábrica.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA FINAL ============ -->
+  <section class="relative py-24 md:py-28 overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-br from-brand-navy via-navy-850 to-navy-950"></div>
+    <div class="grain absolute inset-0"></div>
+    <div class="radial-glow w-[600px] h-[600px] bg-volt/25 -top-52 left-1/2 -translate-x-1/2"></div>
+    <div class="relative max-w-4xl mx-auto px-5 md:px-8 text-center">
+      <h2 class="reveal font-display font-700 text-3xl md:text-5xl leading-[1.05] tracking-[-0.02em]">
+        Não fique parado. <span class="text-volt">Ligue agora.</span>
+      </h2>
+      <p class="reveal reveal-delay-1 text-[#C6D3E3] text-lg mt-5 max-w-xl mx-auto">
+        Um técnico Help Battery está pronto a partir na sua direção. É só uma chamada.
+      </p>
+      <div class="reveal reveal-delay-2 flex flex-col sm:flex-row gap-4 justify-center mt-9">
+        <a href="tel:+351913212544" class="btn-volt h-16 px-9 rounded-full inline-flex items-center justify-center gap-3 font-display font-700 text-xl tracking-wide">
+          <svg viewBox="0 0 24 24" class="w-5 h-5 fill-current"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.24.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg>
+          913 212 544
+        </a>
+        <a href="https://api.whatsapp.com/send/?phone=%2B351913212544&text&type=phone_number&app_absent=0" target="_blank" rel="noopener" class="btn-ghost h-16 px-9 rounded-full inline-flex items-center justify-center gap-3 font-display font-700 text-xl tracking-wide">
+          <svg viewBox="0 0 32 32" class="w-5 h-5 fill-[#25D366]"><path d="M16.001 3C9.373 3 4 8.373 4 15c0 2.362.686 4.566 1.872 6.42L4 29l7.77-1.833A11.94 11.94 0 0 0 16.001 27C22.628 27 28 21.627 28 15S22.628 3 16.001 3zm6.99 17.14c-.298.838-1.478 1.535-2.42 1.735-.643.135-1.482.243-4.31-.926-3.617-1.498-5.944-5.166-6.126-5.406-.18-.24-1.469-1.954-1.469-3.726 0-1.772.93-2.643 1.259-3.005.328-.362.716-.452.955-.452.24 0 .478.003.687.014.22.011.516-.083.807.615.298.716 1.014 2.472 1.103 2.652.09.18.15.39.03.63-.12.24-.18.39-.359.6-.18.21-.377.469-.539.63-.18.18-.367.375-.158.735.21.36.933 1.539 2.003 2.492 1.376 1.228 2.536 1.608 2.896 1.788.36.18.57.15.78-.09.21-.24.9-1.05 1.14-1.41.24-.36.479-.3.809-.18.328.12 2.084.983 2.442 1.163.359.18.598.27.687.42.09.15.09.87-.208 1.708z"/></svg>
+          WhatsApp
+        </a>
+      </div>
+      <p class="reveal reveal-delay-3 text-sm text-[#8CA0BA] mt-6 font-display tracking-wide uppercase">Rua António Fernandes Ferreira Gomes, n.º 178, Ferreiros, 4705-157, Braga</p>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer id="contacto" class="relative bg-navy-950 border-t border-white/8 pt-16 pb-8 circuit-bg">
+    <div class="max-w-7xl mx-auto px-5 md:px-8">
+      <div class="grid md:grid-cols-[1.2fr_1fr_1fr] gap-12">
+        <div>
+          <img src="brand_assets/Ativo 3@2x.png" alt="Help Battery" class="h-10 w-auto mb-5" />
+          <p class="text-[#9FB0C3] text-[15px] max-w-sm">Assistência técnica especializada em baterias automóvel há mais de 10 anos. Energia imediata, onde quer que esteja.</p>
+          <div class="flex items-center gap-3 mt-6">
+            <a href="tel:+351913212544" aria-label="Ligar" class="btn-ghost w-11 h-11 rounded-full flex items-center justify-center focus-visible:outline-none">
+              <svg viewBox="0 0 24 24" class="w-4 h-4 fill-volt"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.24.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg>
+            </a>
+            <a href="https://api.whatsapp.com/send/?phone=%2B351913212544&text&type=phone_number&app_absent=0" target="_blank" rel="noopener" aria-label="WhatsApp" class="btn-ghost w-11 h-11 rounded-full flex items-center justify-center focus-visible:outline-none">
+              <svg viewBox="0 0 32 32" class="w-4 h-4 fill-[#25D366]"><path d="M16.001 3C9.373 3 4 8.373 4 15c0 2.362.686 4.566 1.872 6.42L4 29l7.77-1.833A11.94 11.94 0 0 0 16.001 27C22.628 27 28 21.627 28 15S22.628 3 16.001 3zm6.99 17.14c-.298.838-1.478 1.535-2.42 1.735-.643.135-1.482.243-4.31-.926-3.617-1.498-5.944-5.166-6.126-5.406-.18-.24-1.469-1.954-1.469-3.726 0-1.772.93-2.643 1.259-3.005.328-.362.716-.452.955-.452.24 0 .478.003.687.014.22.011.516-.083.807.615.298.716 1.014 2.472 1.103 2.652.09.18.15.39.03.63-.12.24-.18.39-.359.6-.18.21-.377.469-.539.63-.18.18-.367.375-.158.735.21.36.933 1.539 2.003 2.492 1.376 1.228 2.536 1.608 2.896 1.788.36.18.57.15.78-.09.21-.24.9-1.05 1.14-1.41.24-.36.479-.3.809-.18.328.12 2.084.983 2.442 1.163.359.18.598.27.687.42.09.15.09.87-.208 1.708z"/></svg>
+            </a>
+            <a href="mailto:suporte@helpbattery.pt" aria-label="Email" class="btn-ghost w-11 h-11 rounded-full flex items-center justify-center focus-visible:outline-none">
+              <svg viewBox="0 0 24 24" class="w-4 h-4 fill-none stroke-volt stroke-[1.6]"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <p class="font-display font-700 tracking-wide uppercase text-sm text-[#8CA0BA] mb-5">Navegação</p>
+          <ul class="space-y-3 text-[15px]">
+            <li><a href="#servicos" class="text-[#C6D3E3] hover:text-volt transition-colors">Serviços</a></li>
+            <li><a href="#marcas" class="text-[#C6D3E3] hover:text-volt transition-colors">Marcas</a></li>
+            <li><a href="#porque-nos" class="text-[#C6D3E3] hover:text-volt transition-colors">Porquê Nós</a></li>
+            <li><a href="#testemunhos" class="text-[#C6D3E3] hover:text-volt transition-colors">Testemunhos</a></li>
+            <li><a href="#faq" class="text-[#C6D3E3] hover:text-volt transition-colors">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="font-display font-700 tracking-wide uppercase text-sm text-[#8CA0BA] mb-5">Contactos</p>
+          <ul class="space-y-4 text-[15px] text-[#C6D3E3]">
+            <li class="flex items-start gap-3">
+              <svg viewBox="0 0 24 24" class="w-4 h-4 fill-volt shrink-0 mt-1"><path d="M12 2C7.6 2 4 5.6 4 10c0 6 8 12 8 12s8-6 8-12c0-4.4-3.6-8-8-8zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg>
+              Rua António Fernandes Ferreira Gomes, n.º 178, Ferreiros, 4705-157, Braga
+            </li>
+            <li class="flex items-center gap-3">
+              <svg viewBox="0 0 24 24" class="w-4 h-4 fill-volt shrink-0"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.24.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg>
+              <a href="tel:+351913212544" class="hover:text-volt transition-colors">+351 913 212 544</a>
+            </li>
+            <li class="flex items-center gap-3">
+              <svg viewBox="0 0 24 24" class="w-4 h-4 fill-none stroke-volt stroke-[1.6] shrink-0"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <a href="mailto:suporte@helpbattery.pt" class="hover:text-volt transition-colors">suporte@helpbattery.pt</a>
+            </li>
+            <li class="flex items-center gap-3">
+              <svg viewBox="0 0 24 24" class="w-4 h-4 fill-volt shrink-0"><path d="M12 6v6l4 2M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z"/></svg>
+              Disponível 24h · 7 dias por semana
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="divider-glow mt-12 mb-6"></div>
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#6E82A0]">
+        <p>&copy; <span id="year"></span> Help Battery. Todos os direitos reservados.</p>
+        <p>Braga, Portugal</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- floating whatsapp button (mobile-first quick access) -->
+  <a href="https://api.whatsapp.com/send/?phone=%2B351913212544&text&type=phone_number&app_absent=0" target="_blank" rel="noopener" aria-label="Falar por WhatsApp"
+     class="fixed bottom-6 right-6 z-40 w-16 h-16 rounded-full bg-[#25D366] shadow-[0_16px_32px_-10px_rgba(37,211,102,0.6)] flex items-center justify-center transition-transform duration-300 hover:scale-110 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white">
+    <svg viewBox="0 0 32 32" class="w-8 h-8 fill-white"><path d="M16.001 3C9.373 3 4 8.373 4 15c0 2.362.686 4.566 1.872 6.42L4 29l7.77-1.833A11.94 11.94 0 0 0 16.001 27C22.628 27 28 21.627 28 15S22.628 3 16.001 3zm6.99 17.14c-.298.838-1.478 1.535-2.42 1.735-.643.135-1.482.243-4.31-.926-3.617-1.498-5.944-5.166-6.126-5.406-.18-.24-1.469-1.954-1.469-3.726 0-1.772.93-2.643 1.259-3.005.328-.362.716-.452.955-.452.24 0 .478.003.687.014.22.011.516-.083.807.615.298.716 1.014 2.472 1.103 2.652.09.18.15.39.03.63-.12.24-.18.39-.359.6-.18.21-.377.469-.539.63-.18.18-.367.375-.158.735.21.36.933 1.539 2.003 2.492 1.376 1.228 2.536 1.608 2.896 1.788.36.18.57.15.78-.09.21-.24.9-1.05 1.14-1.41.24-.36.479-.3.809-.18.328.12 2.084.983 2.442 1.163.359.18.598.27.687.42.09.15.09.87-.208 1.708z"/></svg>
+  </a>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // header scroll state
+    const header = document.getElementById('site-header');
+    const onScroll = () => header.classList.toggle('solid', window.scrollY > 24);
+    document.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // mobile menu
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIcon = document.getElementById('menu-icon');
+    let menuOpen = false;
+    menuBtn.addEventListener('click', () => {
+      menuOpen = !menuOpen;
+      if (menuOpen) {
+        mobileMenu.classList.remove('opacity-0', 'pointer-events-none', '-translate-y-3');
+        menuIcon.innerHTML = '<path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/>';
+      } else {
+        mobileMenu.classList.add('opacity-0', 'pointer-events-none', '-translate-y-3');
+        menuIcon.innerHTML = '<path d="M3 6h18M3 12h18M3 18h18" stroke-linecap="round"/>';
+      }
+    });
+    document.querySelectorAll('.mobile-link').forEach((el) => {
+      el.classList.add('text-white');
+      el.addEventListener('click', () => menuBtn.click());
+    });
+
+    // scroll reveal
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+  </script>
+</body>
