@@ -2,3 +2,11 @@ node_modules/
 temporary screenshots/
 *.log
 .claude/
+
+# Imagens originais de alta resolução (não usadas pelo site — versões
+# otimizadas em WebP ficam em elements-opt/, logos-mont-opt/, brand_assets-opt/)
+elements/
+logos-mont/
+brand_assets/Ativo 1@2x.png
+brand_assets/Ativo 2@2x.png
+brand_assets/Ativo 3@2x.png
